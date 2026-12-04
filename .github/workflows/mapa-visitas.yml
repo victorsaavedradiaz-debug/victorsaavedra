@@ -38,7 +38,8 @@ jobs:
 
   production:
     name: Actualizar la versión pública
-    if: github.ref == 'refs/heads/main' && vars.MAPA_VISITAS_PUBLICO == 'true'
+    # Optional emergency pause; test branches can never deploy.
+    if: github.ref == 'refs/heads/main' && vars.MAPA_VISITAS_PUBLICO != 'false'
     needs: preview
     runs-on: ubuntu-latest
     concurrency:

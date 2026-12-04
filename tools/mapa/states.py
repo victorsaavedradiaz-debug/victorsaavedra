@@ -36,20 +36,17 @@ for code,f in us.items():
  names_by_code[code]=name
  href=f'<title>{html.escape(name)}</title>' if visit is not None and code in visit else ''
  elements.append(f'<path class="state{" observed" if href else ""}" data-state="{code}" d="{paths(f,{"US-HI":hi,"US-AK":ak}.get(code,contiguous))}">{href}</path>')
-status = ('Pendiente de conectar con GoatCounter. No hay estados confirmados en este borrador.' if visit is None else 'Estados identificados por GoatCounter. No se muestran cifras.' if visit else 'GoatCounter no ha devuelto estados identificados para el período consultado.')
-if value.get('us_unknown'):status+=' Algunas visitas no tenían estado identificado.'
 names=[names_by_code[c] for c in sorted(visit or [])]
 details=''.join(f'<li>{html.escape(x)}</li>' for x in sorted(names))
 panel=f'''<section id="estados-unidos" class="panel" hidden tabindex="-1" aria-labelledby="tit-eeuu">
- <div class="panelbar"><h2 id="tit-eeuu">Estados Unidos</h2><button id="close-eeuu" type="button">Cerrar detalle</button></div>
- <p class="state-status">{status}</p>
+ <div class="panelbar"><h2 id="tit-eeuu">Estados con visitas</h2><button id="close-eeuu" type="button">Cerrar detalle</button></div>
  <svg class="states-map" viewBox="0 0 790 585" role="img" aria-label="Mapa de Estados Unidos por estados, con Alaska y Hawái en recuadros">
  <rect x="15" y="448" width="270" height="128" rx="8"/><rect x="303" y="501" width="137" height="75" rx="8"/>
  {''.join(elements)}
  </svg>
  {'<ul class="state-list">'+details+'</ul>' if details else ''}
  </section>'''
-css='''#estados-unidos{margin-top:16px}.states-map{display:block;width:min(100%,850px);height:auto;margin:auto;background:#e5efee}.states-map rect{fill:none;stroke:#9bada0}.states-map .state{fill:#cad7ca;stroke:#758a7a;stroke-width:.7}.states-map .observed{fill:#2c6e60;stroke:#163b32;stroke-width:1.3}.states-map .observed:hover{fill:#1b4f43}.state-status{margin:12px 15px;color:#4b6469}.state-list{display:flex;flex-wrap:wrap;gap:7px 25px;margin:12px 15px;padding-left:22px}#close-eeuu{cursor:pointer;background:#f6faf8;color:#204d44;border:1px solid #9bada0;border-radius:20px;padding:4px 11px}.states-action{font-size:.77rem}'''
+css='''#estados-unidos{margin-top:16px}.states-map{display:block;width:min(100%,850px);height:auto;margin:auto;background:#e5efee}.states-map rect{fill:none;stroke:#9bada0}.states-map .state{fill:#cad7ca;stroke:#758a7a;stroke-width:.7}.states-map .observed{fill:#2c6e60;stroke:#163b32;stroke-width:1.3}.states-map .observed:hover{fill:#1b4f43}.state-list{display:flex;flex-wrap:wrap;gap:7px 25px;margin:12px 15px;padding-left:22px}#close-eeuu{cursor:pointer;background:#f6faf8;color:#204d44;border:1px solid #9bada0;border-radius:20px;padding:4px 11px}.states-action{font-size:.77rem}'''
 js='''<script>(()=>{const b=document.querySelector('[data-country="us"]');const s=document.getElementById('estados-unidos');if(!b)return;b.setAttribute('aria-expanded','false');b.setAttribute('aria-controls',s.id);b.addEventListener('click',()=>{s.hidden=false;b.setAttribute('aria-expanded','true');s.focus();s.scrollIntoView({block:'start'});});document.getElementById('close-eeuu').addEventListener('click',()=>{s.hidden=true;b.setAttribute('aria-expanded','false');b.focus();});})();</script>'''
 out=args.base.read_text().replace('</style>',css+'</style>',1).replace('<footer>',panel+'<footer>',1).replace('</body>',js+'</body>',1)
 if value.get('period_end'):

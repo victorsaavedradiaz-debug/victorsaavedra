@@ -1,0 +1,32 @@
+name: Validar lectura de GoatCounter sin publicar
+on:
+  push:
+    branches:
+      - dotty/mapa-visitas-prueba
+    paths:
+      - '.github/workflows/mapa-validar-lectura.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    name: Comprobar consulta y construcción en privado
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - run: bash tools/mapa/assets.sh "$RUNNER_TEMP/mapa-cartografia"
+      - name: Comprobar la clave y la respuesta geográfica
+        env:
+          GOATCOUNTER_MAP_READ: ${{ secrets.GOATCOUNTER_MAP_READ }}
+        run: python3 tools/mapa/goatcounter.py "$RUNNER_TEMP/mapa-cartografia" "$RUNNER_TEMP/mapa-corte.json"
+      - name: Validar la construcción sin guardar archivos ni desplegar
+        run: |
+          set -euo pipefail
+          site="$RUNNER_TEMP/mapa-validado"
+          mkdir -p "$site"
+          git archive HEAD | tar -xf - -C "$site"
+          bash tools/mapa/build.sh "$RUNNER_TEMP/mapa-cartografia" "$RUNNER_TEMP/mapa-corte.json" "$site" > "$RUNNER_TEMP/mapa-validacion.log" 2>&1 || { echo "No se pudo construir el mapa"; exit 1; }
+          test -s "$site/mapa-visitas.html"
+          test -f "$site/CNAME"
+          echo "Consulta y construcción correctas. No se ha publicado nada."

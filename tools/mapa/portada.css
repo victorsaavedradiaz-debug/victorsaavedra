@@ -1,0 +1,16 @@
+
+  /* MAPA DE VISITAS */
+  #mapa-visitas {padding-block:3.75rem;background:#0e0e0e}
+  #mapa-visitas .section-label {margin-bottom:1.55rem}
+  .mapa-visitas-panel {max-width:980px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:center;gap:1.65rem;padding:1.75rem 2rem;border:1px solid #393022;background:#141310}
+  .mapa-visitas-texto h2 {font:400 clamp(35px,4.4vw,55px)/1.02 'Cormorant Garamond',Georgia,serif;color:#f5f0ea;margin-bottom:.6rem;letter-spacing:-.02em}
+  .mapa-visitas-texto p {font-size:15px;line-height:1.65;color:#ccc6bc;margin-bottom:1.12rem}
+  .mapa-visitas-texto a {display:inline-flex;align-items:center;min-height:44px;gap:.45rem}
+  .mapa-visitas-texto a:focus-visible {outline:1px solid var(--oro);outline-offset:4px}
+  .mapa-visitas-miniatura {align-self:center; justify-self:end; width:100%;max-width:292px}
+  .mapa-visitas-miniatura svg {display:block;width:100%; fill:#5c5039; stroke:#a1884c;stroke-width:1.18;stroke-linejoin:round;}
+  @media(max-width:768px) {
+    #mapa-visitas{padding-block:2.8rem}
+    .mapa-visitas-panel {grid-template-columns:minmax(0,1fr);padding:1.3rem;gap:.9rem}
+    .mapa-visitas-miniatura {width:min(100%,225px);justify-self:start}
+  }

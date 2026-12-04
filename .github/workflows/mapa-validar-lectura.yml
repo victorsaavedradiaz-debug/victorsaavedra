@@ -19,7 +19,28 @@ jobs:
       - name: Comprobar la clave y la respuesta geográfica
         env:
           GOATCOUNTER_MAP_READ: ${{ secrets.GOATCOUNTER_MAP_READ }}
-        run: python3 tools/mapa/goatcounter.py "$RUNNER_TEMP/mapa-cartografia" "$RUNNER_TEMP/mapa-corte.json"
+        run: |
+          set -euo pipefail
+          if ! python3 tools/mapa/goatcounter.py "$RUNNER_TEMP/mapa-cartografia" "$RUNNER_TEMP/mapa-corte.json"; then
+            PYTHONPATH=tools/mapa python3 - <<'PY'
+            import os
+            from urllib.error import HTTPError, URLError
+            from goatcounter import get_secure
+            secret = os.environ.get('GOATCOUNTER_MAP_READ', '').strip()
+            if not secret:
+                print('El secreto no está disponible.')
+                raise SystemExit(1)
+            for endpoint in ('locations', 'locations/US'):
+                try:
+                    get_secure(secret, endpoint, {'limit': 1})
+                    print(endpoint + ': consulta aceptada')
+                except HTTPError as exc:
+                    print(endpoint + ': HTTP ' + str(exc.code))
+                except (ValueError, URLError, OSError):
+                    print(endpoint + ': sin respuesta JSON válida')
+            PY
+            exit 1
+          fi
       - name: Validar la construcción sin guardar archivos ni desplegar
         run: |
           set -euo pipefail

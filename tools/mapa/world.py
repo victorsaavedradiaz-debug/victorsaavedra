@@ -105,7 +105,7 @@ body=f"""
   <a class="return-home" href="index.html">← Volver a la portada</a>
   <div class="eyebrow">{badge}<span>Mi web, en el mapa</span></div>
   <h1>¿Desde dónde me visitan?</h1>
-  <div class="subtitle"><p>Pasa el ratón sobre una bandera o tócala para ver el país. {("Pulsa la de Estados Unidos para ver sus estados." if "US" in expected else "")}</p><span class="period">Dic. 2025 – dic. 2026</span></div>
+  <div class="subtitle"><p>Pasa el ratón sobre una bandera o tócala para ver el país. {("Pulsa la bandera de Estados Unidos para ver sus estados." if "US" in expected else "")}</p><span class="period">Dic. 2025 – dic. 2026</span></div>
  {('<p class="demo-banner">Vista de prueba: datos ficticios. No son visitas reales.</p>' if snapshot.get('demo') else '')}
  </header>
  <div class="atlas">

@@ -61,5 +61,4 @@ if value.get('period_end'):
   out=out.replace('GoatCounter, a partir de la lista facilitada.',f'GoatCounter. El panel muestra datos desde el {stamp2}.')
  else:
   out=out.replace('GoatCounter, a partir de la lista facilitada.','GoatCounter.')
-out=out.replace('Pasa el ratón sobre una bandera o tócala para ver el país.','Pasa el ratón sobre una bandera para ver el país. Pulsa la de Estados Unidos para ver sus estados.')
 args.output.write_text(out)

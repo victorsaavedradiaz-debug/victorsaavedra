@@ -376,6 +376,7 @@
 
   function applyLanguage(lang) {
     story.innerHTML = lang === 'en' ? english : spanish;
+    story.lang = lang;
     if (cover) {
       cover.src = lang === 'en' ? englishCover : spanishCover;
       cover.alt = lang === 'en'
